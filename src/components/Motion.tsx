@@ -83,6 +83,7 @@ export function Stagger({
     if (!el || reducedMotion()) return;
     const ctx = gsap.context(() => {
       const items = el.querySelectorAll('[data-stagger]');
+      if (!items.length) return;
       gsap.fromTo(
         items,
         { y, opacity: 0 },

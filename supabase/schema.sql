@@ -187,6 +187,17 @@ create policy "visitors download enabled zips" on storage.objects
     )
   );
 
+-- ---------------------------------------------------------------- grants ----
+-- Newer Supabase projects don't expose new tables to the API automatically.
+-- These grants let the API reach the tables; row-level security above still
+-- decides which rows each visitor or admin can actually read or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.projects to anon, authenticated;
+grant insert, update, delete on public.projects to authenticated;
+grant insert on public.messages to anon, authenticated;
+grant select, update, delete on public.messages to authenticated;
+grant select on public.admins to authenticated;
+
 -- ------------------------------------------------------------------ seed ----
 -- Your existing project, so the site is not empty on day one. Edit it in /admin.html.
 insert into public.projects (id, title, short_description, category, languages, technologies,

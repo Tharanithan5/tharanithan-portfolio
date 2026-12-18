@@ -125,11 +125,12 @@ export function Hero({ introReady }: { introReady: boolean }) {
       tl.fromTo('.hero__eyebrow', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 })
         .fromTo('.hero__title .split__word', { y: 0, yPercent: 115, rotate: 5 }, { y: 0, yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.1 }, '<0.05')
         .fromTo('.hero__role', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, '-=0.9')
-        .fromTo(el.querySelectorAll('.hero__intro'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, '-=0.85')
         .fromTo('.hero__actions > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, '-=0.8')
         .fromTo('.hero__foot > *', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06 }, '-=0.7')
         .fromTo('.hero__stage', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.6 }, 0.1)
         .fromTo('.hero__scroll', { opacity: 0 }, { opacity: 1, duration: 0.8 }, '-=0.6');
+      const intro = el.querySelector('.hero__intro');
+      if (intro) tl.fromTo(intro, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 1.0);
       el.classList.remove('hero--pre');
 
       gsap.to('.hero__text', {
